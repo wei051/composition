@@ -242,9 +242,7 @@
       transition: transform .7s
     }
 
-    .hero-art:hover img {
-      transform: scale(1.025)
-    }
+    
 
     .hero-caption {
       position: absolute;
@@ -365,9 +363,7 @@
       transition: transform .55s
     }
 
-    .card:hover .card-image img {
-      transform: scale(1.035)
-    }
+    
 
     .view-badge {
       position: absolute;
@@ -382,7 +378,6 @@
       transition: .25s
     }
 
-    .card:hover .view-badge,
     .card-button:focus-visible .view-badge {
       opacity: 1;
       transform: none
@@ -1164,7 +1159,18 @@
       object-fit: cover;
       flex-shrink: 0
     }
-  </style>
+  
+.card-button,.hero-art{touch-action:manipulation}
+@media(hover:hover) and (pointer:fine){
+  .hero-art:hover img{transform:scale(1.025)}
+  .card:hover .card-image img{transform:scale(1.035)}
+  .card:hover .view-badge{opacity:1;transform:none}
+}
+@media(hover:none),(pointer:coarse){
+  .view-badge{opacity:1;transform:none;transition:none}
+  .hero-art img,.card-image img{transition:none}
+}
+</style>
 </head>
 
 <body>
@@ -1869,9 +1875,25 @@
     document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => { document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === button))); let count = 0; grid.querySelectorAll('.card').forEach(card => { card.hidden = button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter; if (!card.hidden) count++ }); document.getElementById('result-count').textContent = count + ' 个项目系列' }));
     const modal = document.getElementById('project-dialog'), lightbox = document.getElementById('lightbox'), lightImage = document.getElementById('light-image'); let current = 0, returnFocus = null;
     function lockScroll() { document.body.style.overflow = modal.open || lightbox.open ? 'hidden' : '' }
-    function openProject(id) { current = PROJECTS.findIndex(p => p.id === id); const p = PROJECTS[current]; if (!p) return; if (!modal.open) returnFocus = document.activeElement; document.getElementById('modal-title').textContent = p.title; document.getElementById('modal-meta').textContent = p.type + ' / ' + p.images.length + ' 页作品'; document.getElementById('modal-intro').textContent = p.desc; const gallery = document.getElementById('gallery'); gallery.replaceChildren(); p.images.forEach((id, i) => { const fig = document.createElement('figure'), img = document.createElement('img'); img.src = IMAGES[id]; img.alt = p.title + ' · 项目展示 ' + (i + 1); img.loading = i > 1 ? 'lazy' : 'eager'; img.decoding = 'async'; img.tabIndex = 0; img.setAttribute('role', 'button'); img.setAttribute('aria-label', img.alt + '，点击放大'); const enlarge = () => { lightImage.src = IMAGES[id]; lightImage.alt = img.alt; lightImage.classList.remove('zoomed'); document.getElementById('zoom-image').textContent = '放大细节'; lightbox.showModal(); lockScroll() }; img.onclick = enlarge; img.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enlarge() } }; const cap = document.createElement('figcaption'); cap.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(p.images.length).padStart(2, '0') + ' · 点击图片放大查看'; fig.append(img, cap); gallery.append(fig) }); if (!modal.open) modal.showModal(); modal.scrollTop = 0; lockScroll(); document.getElementById('close-project').focus({ preventScroll: true }) }
-    document.addEventListener('click', e => { const b = e.target.closest('[data-project]'); if (b) { e.preventDefault(); openProject(b.dataset.project) } });
-    function closeProject() { modal.close() }
+    function openProject(id) {
+  if (typeof modal.showModal !== 'function') return false;
+ current = PROJECTS.findIndex(p => p.id === id); const p = PROJECTS[current]; if (!p) return; if (!modal.open) returnFocus = document.activeElement; document.getElementById('modal-title').textContent = p.title; document.getElementById('modal-meta').textContent = p.type + ' / ' + p.images.length + ' 页作品'; document.getElementById('modal-intro').textContent = p.desc; const gallery = document.getElementById('gallery'); gallery.replaceChildren(); p.images.forEach((id, i) => { const fig = document.createElement('figure'), img = document.createElement('img'); img.src = IMAGES[id]; img.alt = p.title + ' · 项目展示 ' + (i + 1); img.loading = i > 1 ? 'lazy' : 'eager'; img.decoding = 'async'; img.tabIndex = 0; img.setAttribute('role', 'button'); img.setAttribute('aria-label', img.alt + '，点击放大'); const enlarge = () => { lightImage.src = IMAGES[id]; lightImage.alt = img.alt; lightImage.classList.remove('zoomed'); document.getElementById('zoom-image').textContent = '放大细节'; lightbox.showModal(); lockScroll() }; img.onclick = enlarge; img.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enlarge() } }; const cap = document.createElement('figcaption'); cap.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(p.images.length).padStart(2, '0') + ' · 点击图片放大查看'; fig.append(img, cap); gallery.append(fig) }); if (!modal.open) modal.showModal(); modal.scrollTop = 0; lockScroll(); document.getElementById('close-project').focus({ preventScroll: true }) 
+  return modal.open;
+}
+document.addEventListener('click', event => {
+  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button > 0) return;
+  const target = event.target instanceof Element ? event.target : event.target.parentElement;
+  const link = target && target.closest('a[data-project]');
+  if (!link) return;
+  // Keep the real project link available when an embedded browser cannot open a dialog.
+  try {
+    if (openProject(link.dataset.project)) event.preventDefault();
+  } catch (error) {
+    if (modal.open) modal.close();
+    lockScroll();
+  }
+});
+function closeProject() { modal.close() }
     document.getElementById('close-project').onclick = closeProject; document.getElementById('back-projects').onclick = closeProject; document.getElementById('next-project').onclick = () => openProject(PROJECTS[(current + 1) % PROJECTS.length].id);
     modal.addEventListener('close', () => { lockScroll(); if (returnFocus) returnFocus.focus({ preventScroll: true }) }); modal.addEventListener('click', e => { if (e.target === modal) { const r = modal.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) closeProject() } });
     document.getElementById('close-lightbox').onclick = () => lightbox.close(); lightbox.addEventListener('close', lockScroll);

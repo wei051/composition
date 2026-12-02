@@ -32,6 +32,7 @@ async function main() {
   const staticImages={avatar:'data:image/png;base64,'+fs.readFileSync(path.join(root,'averate.png')).toString('base64'),cover:'data:image/jpeg;base64,'+portfolioCover.toString('base64'),40:'data:image/webp;base64,'+hero.toString('base64'),portrait:images.portrait,qr:images.qr};
   html=html.replace(/<img data-image="([^"]+)"/g,(_,id)=>`<img src="${staticImages[id]}" data-image="${id}"`);
   html=html.replace('/*__IMAGES__*/',`Object.fromEntries(Array.from(document.querySelectorAll('[data-asset]'),img=>[img.dataset.asset,img.getAttribute('src')]))`);
+  html=require('./externalize-assets.cjs').externalizeAssets(html,root);
   const size=Buffer.byteLength(html);
   console.log(JSON.stringify({images:files.length,bytes:size,megabytes:(size/1000000).toFixed(2)}));
   if(size>=10000000) throw new Error('Output exceeds 10 MB');

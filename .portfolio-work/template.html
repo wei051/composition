@@ -41,6 +41,12 @@ dialog{border:0;padding:0;width:min(1200px,96vw);max-height:94dvh;border-radius:
   .view-badge{opacity:1;transform:none;transition:none}
   .hero-art img,.card-image img{transition:none}
 }
+
+.gallery-media{position:relative;overflow:hidden;background-color:#e8e9e4;background-size:100% 100%;background-repeat:no-repeat}
+.gallery-media img{width:100%;height:auto}
+.is-loading .gallery-media img{opacity:0;pointer-events:none}
+.image-load-status,.image-retry{position:absolute;left:50%;top:24px;transform:translateX(-50%);padding:10px 16px;border-radius:24px;background:#191b19d9;color:#fff;font-size:14px;white-space:nowrap}
+.image-retry{cursor:pointer;min-height:44px}
 </style>
 </head>
 <body>
@@ -108,13 +114,128 @@ const PROJECTS=[
 document.documentElement.classList.add('enhanced');
 const grid=document.getElementById('project-grid');
 document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b===button)));let count=0;grid.querySelectorAll('.card').forEach(card=>{card.hidden=button.dataset.filter!=='all'&&card.dataset.category!==button.dataset.filter;if(!card.hidden)count++});document.getElementById('result-count').textContent=count+' 个项目系列'}));
+const IMAGE_META = Object.fromEntries(Array.from(document.querySelectorAll('[data-asset]'), image => [image.dataset.asset, {width:Number(image.getAttribute('width')),height:Number(image.getAttribute('height')),preview:image.dataset.preview,mobile:image.dataset.mobile}]));
+function projectImageUrl(id) {return matchMedia('(max-width:600px)').matches && IMAGE_META[id] && IMAGE_META[id].mobile ? IMAGE_META[id].mobile : IMAGES[id]}
+const warmedProjects = new Set(), warmQueue = [];
+let warmingImages = 0;
+function processWarmQueue() {
+  while (warmingImages < 2 && warmQueue.length) {
+    const url = warmQueue.shift(), image = new Image();
+    warmingImages++;
+    image.fetchPriority = 'low';
+    image.onload = image.onerror = () => {warmingImages--;processWarmQueue()};
+    image.src = url;
+  }
+}
+function warmProject(id) {
+  if (warmedProjects.has(id) || (navigator.connection && navigator.connection.saveData)) return;
+  const project = PROJECTS.find(item => item.id === id);
+  if (!project || !IMAGES[project.images[0]]) return;
+  warmedProjects.add(id);
+  warmQueue.push(projectImageUrl(project.images[0]));
+  processWarmQueue();
+}
+document.querySelectorAll('a[data-project]').forEach(link => {
+  link.addEventListener('touchstart', () => warmProject(link.dataset.project), {passive:true});
+  link.addEventListener('pointerenter', () => warmProject(link.dataset.project));
+});
+if ('IntersectionObserver' in window) {
+  const projectObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {warmProject(entry.target.dataset.project);projectObserver.unobserve(entry.target)}
+    });
+  }, {rootMargin:'160px 0px'});
+  document.querySelectorAll('a[data-project]').forEach(link => projectObserver.observe(link));
+}
+
 const modal=document.getElementById('project-dialog'),lightbox=document.getElementById('lightbox'),lightImage=document.getElementById('light-image');let current=0,returnFocus=null;
 function lockScroll(){document.body.style.overflow=modal.open||lightbox.open?'hidden':''}
 function openProject(id) {
   if (typeof modal.showModal !== 'function') return false;
-current=PROJECTS.findIndex(p=>p.id===id);const p=PROJECTS[current];if(!p)return;if(!modal.open)returnFocus=document.activeElement;document.getElementById('modal-title').textContent=p.title;document.getElementById('modal-meta').textContent=p.type+' / '+p.images.length+' 页作品';document.getElementById('modal-intro').textContent=p.desc;const gallery=document.getElementById('gallery');gallery.replaceChildren();p.images.forEach((id,i)=>{const fig=document.createElement('figure'),img=document.createElement('img');img.src=IMAGES[id];img.alt=p.title+' · 项目展示 '+(i+1);img.loading=i>1?'lazy':'eager';img.decoding='async';img.tabIndex=0;img.setAttribute('role','button');img.setAttribute('aria-label',img.alt+'，点击放大');const enlarge=()=>{lightImage.src=IMAGES[id];lightImage.alt=img.alt;lightImage.classList.remove('zoomed');document.getElementById('zoom-image').textContent='放大细节';lightbox.showModal();lockScroll()};img.onclick=enlarge;img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enlarge()}};const cap=document.createElement('figcaption');cap.textContent=String(i+1).padStart(2,'0')+' / '+String(p.images.length).padStart(2,'0')+' · 点击图片放大查看';fig.append(img,cap);gallery.append(fig)});if(!modal.open)modal.showModal();modal.scrollTop=0;lockScroll();document.getElementById('close-project').focus({preventScroll:true})
+  const next = PROJECTS.findIndex(project => project.id === id);
+  if (next < 0) return false;
+  current = next;
+  const project = PROJECTS[current];
+  if (!modal.open) returnFocus = document.activeElement;
+  document.getElementById('modal-title').textContent = project.title;
+  document.getElementById('modal-meta').textContent = project.type + ' / ' + project.images.length + ' 页作品';
+  document.getElementById('modal-intro').textContent = project.desc;
+  const gallery = document.getElementById('gallery');
+  gallery.replaceChildren();
+  project.images.forEach((imageId, index) => {
+    const meta = IMAGE_META[imageId] || {width:1600,height:900};
+    const figure = document.createElement('figure'), media = document.createElement('div'), image = document.createElement('img');
+    const status = document.createElement('span'), retry = document.createElement('button'), caption = document.createElement('figcaption');
+    figure.className = 'is-loading';
+    media.className = 'gallery-media';
+    media.setAttribute('aria-busy','true');
+    if (meta.preview) media.style.backgroundImage = 'url("' + meta.preview + '")';
+    image.width = meta.width;
+    image.height = meta.height;
+    image.alt = project.title + ' · 项目展示 ' + (index + 1);
+    image.loading = index === 0 ? 'eager' : 'lazy';
+    image.fetchPriority = index === 0 ? 'high' : 'auto';
+    image.decoding = 'async';
+    image.tabIndex = 0;
+    image.setAttribute('role','button');
+    image.setAttribute('aria-label',image.alt + '，点击放大');
+    status.className = 'image-load-status';
+    status.setAttribute('role','status');
+    status.textContent = '图片加载中…';
+    retry.className = 'image-retry';
+    retry.type = 'button';
+    retry.hidden = true;
+    retry.textContent = '加载失败，点击重试';
+    const reveal = () => {
+      if (!image.naturalWidth) return;
+      figure.classList.remove('is-loading','is-error');
+      media.setAttribute('aria-busy','false');
+      status.hidden = true;
+      retry.hidden = true;
+    };
+    image.onload = () => {
+      if (image.decode) image.decode().then(reveal,reveal);
+      else reveal();
+    };
+    image.onerror = () => {
+      figure.classList.add('is-error');
+      status.hidden = true;
+      retry.hidden = false;
+      media.setAttribute('aria-busy','false');
+    };
+    retry.onclick = () => {
+      figure.classList.remove('is-error');
+      status.hidden = false;
+      retry.hidden = true;
+      media.setAttribute('aria-busy','true');
+      image.loading = 'eager';
+      image.src = projectImageUrl(imageId) + '?retry=' + Date.now();
+    };
+    const enlarge = () => {
+      if (!image.complete || !image.naturalWidth) return;
+      lightImage.src = IMAGES[imageId];
+      lightImage.alt = image.alt;
+      lightImage.classList.remove('zoomed');
+      document.getElementById('zoom-image').textContent = '放大细节';
+      lightbox.showModal();
+      lockScroll();
+    };
+    image.onclick = enlarge;
+    image.onkeydown = event => {if(event.key === 'Enter' || event.key === ' ') {event.preventDefault();enlarge()}};
+    caption.textContent = String(index + 1).padStart(2,'0') + ' / ' + String(project.images.length).padStart(2,'0') + ' · 点击图片放大查看';
+    media.append(image,status,retry);
+    figure.append(media,caption);
+    gallery.append(figure);
+    image.src = projectImageUrl(imageId);
+    if (image.complete && image.naturalWidth) reveal();
+  });
+  if (!modal.open) modal.showModal();
+  modal.scrollTop = 0;
+  lockScroll();
+  document.getElementById('close-project').focus({preventScroll:true});
   return modal.open;
 }
+
 document.addEventListener('click', event => {
   if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button > 0) return;
   const target = event.target instanceof Element ? event.target : event.target.parentElement;

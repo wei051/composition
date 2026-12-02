@@ -33,6 +33,7 @@ async function main() {
   html=html.replace(/<img data-image="([^"]+)"/g,(_,id)=>`<img src="${staticImages[id]}" data-image="${id}"`);
   html=html.replace('/*__IMAGES__*/',`Object.fromEntries(Array.from(document.querySelectorAll('[data-asset]'),img=>[img.dataset.asset,img.getAttribute('src')]))`);
   html=require('./externalize-assets.cjs').externalizeAssets(html,root);
+  html=await require('./gallery-previews.cjs').addGalleryPreviews(html,root);
   const size=Buffer.byteLength(html);
   console.log(JSON.stringify({images:files.length,bytes:size,megabytes:(size/1000000).toFixed(2)}));
   if(size>=10000000) throw new Error('Output exceeds 10 MB');

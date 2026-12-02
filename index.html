@@ -1170,6 +1170,12 @@
   .view-badge{opacity:1;transform:none;transition:none}
   .hero-art img,.card-image img{transition:none}
 }
+
+.gallery-media{position:relative;overflow:hidden;background-color:#e8e9e4;background-size:100% 100%;background-repeat:no-repeat}
+.gallery-media img{width:100%;height:auto}
+.is-loading .gallery-media img{opacity:0;pointer-events:none}
+.image-load-status,.image-retry{position:absolute;left:50%;top:24px;transform:translateX(-50%);padding:10px 16px;border-radius:24px;background:#191b19d9;color:#fff;font-size:14px;white-space:nowrap}
+.image-retry{cursor:pointer;min-height:44px}
 </style>
 </head>
 
@@ -1397,37 +1403,37 @@
     <div class="gallery">
       <figure><img data-asset="3"
           src="assets/457a957e8361e052.webp"
-          alt="荣耀 GT · 速度与力量 · 项目展示 1" loading="lazy">
+          alt="荣耀 GT · 速度与力量 · 项目展示 1" loading="lazy" width="1600" height="900" data-mobile="assets/8502e68c8abd0feb.webp" data-preview="data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADQAwCdASoUAAsAPyV6tFGuJ6UisAgBwCSJbAC7ACHRzxRonAbj8AAA/uzZOF/60FRzA9DJwZXnFnKrRnTjFPvFwagMSsJ6j+q5l3PNxRwQ48DyxdRu3rrJcNOrHzWTQpzoiLt33Yoc/7adrhF0flb5AAA=">
         <figcaption>1 / 7</figcaption>
       </figure>
       <figure><img data-asset="4"
           src="assets/c98c7f090046bbe3.webp"
-          alt="荣耀 GT · 速度与力量 · 项目展示 2" loading="lazy">
+          alt="荣耀 GT · 速度与力量 · 项目展示 2" loading="lazy" width="1600" height="900" data-mobile="assets/bf4db765c9360403.webp" data-preview="data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAAAwAwCdASoUAAsAPyV6tFGuJ6UisAgBwCSJZwAAW5zhPRYAAP7r5OfGSbBgAeOuVIVovML82uwFnVr6z2m0bCdnAYwEZzJFM2r1JWmaFAAAAA==">
         <figcaption>2 / 7</figcaption>
       </figure>
       <figure><img data-asset="5"
           src="assets/0b3b19cf4e28725e.webp"
-          alt="荣耀 GT · 速度与力量 · 项目展示 3" loading="lazy">
+          alt="荣耀 GT · 速度与力量 · 项目展示 3" loading="lazy" width="1600" height="900" data-mobile="assets/3bc1a3bbb484c918.webp" data-preview="data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAwCdASoUAAsAPyV8tVIuJ6UisAgBwCSJZQAAXfEY9krvuTezc8AA/uwRBNjfvkqQJ9q2W3OZIiSEFFy5jvCqfzFN/xz5qzXeb132XzL9tLAA">
         <figcaption>3 / 7</figcaption>
       </figure>
       <figure><img data-asset="6"
           src="assets/5c957af17cd08f86.webp"
-          alt="荣耀 GT · 速度与力量 · 项目展示 4" loading="lazy">
+          alt="荣耀 GT · 速度与力量 · 项目展示 4" loading="lazy" width="1600" height="900" data-mobile="assets/ea8e46ba9d4d6631.webp" data-preview="data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoUAAsAPyV6tFGuJ6UisAgBwCSJbACw7CHgGi0awYffW0NAAP7sPlhLBj6ls7NiJyWZ/+sTiRB6ALIYFwVF0ost8czMhM9F/zAFiTMAW6Pq9HkTJ+PU8KeYAAA=">
         <figcaption>4 / 7</figcaption>
       </figure>
       <figure><img data-asset="7"
           src="assets/caa1c5c96a40a33d.webp"
-          alt="荣耀 GT · 速度与力量 · 项目展示 5" loading="lazy">
+          alt="荣耀 GT · 速度与力量 · 项目展示 5" loading="lazy" width="1800" height="3296" data-mobile="assets/59d2787fa2e76804.webp" data-preview="data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAAAQBQCdASoUACUAPyV+tVMuKCUiqqwBwCSJZQDMWBYbd5PIwjM5ELsc/B4FbwOtEwlsAP7l8KfrRHLJT4EMwESKq6yWzRuzqoHlOT7z0Y5rAPyDhVz0yhNQ2yEUaWGny5c9U4B/CxKiKMZ+CVPWQJbE9Olg9mdqwdNAfbp5uLbAXASjPytB3HFWoTtt+hGNiOWh0pHagAAAAA==">
         <figcaption>5 / 7</figcaption>
       </figure>
       <figure><img data-asset="8"
           src="assets/f954f6b004e92d7d.webp"
-          alt="荣耀 GT · 速度与力量 · 项目展示 6" loading="lazy">
+          alt="荣耀 GT · 速度与力量 · 项目展示 6" loading="lazy" width="1600" height="900" data-mobile="assets/45c2919f6b3b02fa.webp" data-preview="data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACwAwCdASoUAAsAPyV8tFGuJ6UisAgBwCSJQAALe3m3d6ft92+RAAD+5fCZsIegBZE6f7IlzLVIG+o0maQaYhKdksibY2PXCz8Y9/LFwflQhkz0aDT4AA==">
         <figcaption>6 / 7</figcaption>
       </figure>
       <figure><img data-asset="9"
           src="assets/2f8a198c9aa7af6a.webp"
-          alt="荣耀 GT · 速度与力量 · 项目展示 7" loading="lazy">
+          alt="荣耀 GT · 速度与力量 · 项目展示 7" loading="lazy" width="1600" height="900" data-mobile="assets/e0be21d2ce1ca82f.webp" data-preview="data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwAwCdASoUAAsAPyV6tFGuJ6UisAgBwCSJagDCgBk37/5hBVEZLpGoAP7p91lI6hkCIMe5OGKsl81ZYnAkaHpP8ugszXuUjYAs5ze+vwni65jWdsGDIJ2lUfAGAAAA">
         <figcaption>7 / 7</figcaption>
       </figure>
     </div>
@@ -1444,37 +1450,37 @@
     <div class="gallery">
       <figure><img data-asset="10"
           src="assets/182b7a5f36c35912.webp"
-          alt="荣耀穿戴 · 每一种生活 · 项目展示 1" loading="lazy">
+          alt="荣耀穿戴 · 每一种生活 · 项目展示 1" loading="lazy" width="1600" height="900" data-mobile="assets/3a121f7d84744667.webp" data-preview="data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADwAwCdASoUAAsAPyV8tFGuJ6UisAgBwCSJQBhQBH59fidZM5Sx1hGgAP7Xbn0uUZWhdpWFrqIQ52IdiEYky6XEh4wMVljt6WVf/ioMrI8wzmTEIEku433eE+jy2fpBmE/2dmuudwEqAAAA">
         <figcaption>1 / 7</figcaption>
       </figure>
       <figure><img data-asset="11"
           src="assets/02e5b53b1ea4b171.webp"
-          alt="荣耀穿戴 · 每一种生活 · 项目展示 2" loading="lazy">
+          alt="荣耀穿戴 · 每一种生活 · 项目展示 2" loading="lazy" width="1600" height="900" data-mobile="assets/8437c18e293d4ec3.webp" data-preview="data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBACdASoUAAsAPyV8tFGuJ6UisAgBwCSJbACdMoR4GBBxypX9Kqm0AAD8WqIn00HvnGndo+k1BxV3piyG7ylKWRDH9q1nStu9csrmuE51KbVvLK3YE4Ycv+P6f/tl/SILQGfAk6Eo49MJZI7Un5jqrPaZpwDMM2CwfgAA">
         <figcaption>2 / 7</figcaption>
       </figure>
       <figure><img data-asset="12"
           src="assets/b0dde37e3eea58cf.webp"
-          alt="荣耀穿戴 · 每一种生活 · 项目展示 3" loading="lazy">
+          alt="荣耀穿戴 · 每一种生活 · 项目展示 3" loading="lazy" width="1600" height="900" data-mobile="assets/dd45ee4e877bcc73.webp" data-preview="data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACQAwCdASoUAAsAPyV6tFGuJ6UisAgBwCSJYwCuHBgepYSLPPgAAP7l7HzZ66uzkf51PRENItkgneFJ7nl4oi0xhI20rVpreDsixZPGQH+x6ZxfnBRIxEWMvIDeOO1jdiAAAA==">
         <figcaption>3 / 7</figcaption>
       </figure>
       <figure><img data-asset="13"
           src="assets/65ec72500306fca1.webp"
-          alt="荣耀穿戴 · 每一种生活 · 项目展示 4" loading="lazy">
+          alt="荣耀穿戴 · 每一种生活 · 项目展示 4" loading="lazy" width="1600" height="900" data-mobile="assets/24050f47fb844fa2.webp" data-preview="data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADwAwCdASoUAAsAPyV6tFGuJ6UisAgBwCSJbADE2CIA2dX/lnd7HqyAAP7sO0/gRQxEZsTHHsJStrafl25HCVJjEKl+kbzQ9AugBnU2z2ixPoMezTTmlUCLnNql3SQMhw143x3wDdAKqOZIOFoC6phh+mI1wAAA">
         <figcaption>4 / 7</figcaption>
       </figure>
       <figure><img data-asset="14"
           src="assets/55f25e08082bd6c4.webp"
-          alt="荣耀穿戴 · 每一种生活 · 项目展示 5" loading="lazy">
+          alt="荣耀穿戴 · 每一种生活 · 项目展示 5" loading="lazy" width="1600" height="900" data-mobile="assets/820edf28f9807460.webp" data-preview="data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAADwAwCdASoUAAsAPyV6tFGuJ6UisAgBwCSJZAB3AARxpUhhO4K2O+OAAP3axgzu/CEQ6ai+t/Ye0pfOFH+OIa5Zmon9R/qKdL/Ml/f3LHl1rp9yzaE9vFqmn2eCv1UpX/H0a33ZGtbNgAAA">
         <figcaption>5 / 7</figcaption>
       </figure>
       <figure><img data-asset="15"
           src="assets/aca4a84cb4657e3a.webp"
-          alt="荣耀穿戴 · 每一种生活 · 项目展示 6" loading="lazy">
+          alt="荣耀穿戴 · 每一种生活 · 项目展示 6" loading="lazy" width="1600" height="900" data-mobile="assets/d05a8becce8e46ae.webp" data-preview="data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACQAwCdASoUAAsAPyV6tFGuJ6UisAgBwCSJZgAAW3q+Mcf5/4WkAP7EZOqQD+hYcVVYd+Ewco9jeCtdWRcFf2JqD/YN45jOBzyiglFpEGYdhFg2o+s6zrUSEowkY9d/Q4UdIv8ORbcVcPrbtZCNgAAA">
         <figcaption>6 / 7</figcaption>
       </figure>
       <figure><img data-asset="16"
           src="assets/30fd406ab7722156.webp"
-          alt="荣耀穿戴 · 每一种生活 · 项目展示 7" loading="lazy">
+          alt="荣耀穿戴 · 每一种生活 · 项目展示 7" loading="lazy" width="1600" height="900" data-mobile="assets/f7a1079d8e7a5245.webp" data-preview="data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoUAAsAPyV6tFGuJ6UisAgBwCSJQAALwJp48AqDowcS9ib4APkz14Qd0fG56GJCRw+bJs/YUveN85jxKG+9mAGmgZxbs5epNI5mwgOuR9QcJz+BbrzcbjHhFbLpRu7wlsYudpXIQAA=">
         <figcaption>7 / 7</figcaption>
       </figure>
     </div>
@@ -1491,82 +1497,82 @@
     <div class="gallery">
       <figure><img data-asset="29"
           src="assets/fba14f59a1843baa.webp"
-          alt="武士咖 · 东方精品咖啡 · 项目展示 1" loading="lazy">
+          alt="武士咖 · 东方精品咖啡 · 项目展示 1" loading="lazy" width="1600" height="900" data-mobile="assets/51f6683e0b3c96bc.webp" data-preview="data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACwAwCdASoUAAsAPyV6tFGuJ6UisAgBwCSJbACdL1yBhM3EGu6YAAD+Fmklj7QV1q2pUzONRTebz/LODCM+8OVOT7b/4B+78SB7+wnY8NdbeiA6ewXNUAAA">
         <figcaption>1 / 16</figcaption>
       </figure>
       <figure><img data-asset="30"
           src="assets/f890700cc97cb35a.webp"
-          alt="武士咖 · 东方精品咖啡 · 项目展示 2" loading="lazy">
+          alt="武士咖 · 东方精品咖啡 · 项目展示 2" loading="lazy" width="1600" height="900" data-mobile="assets/8aab47f9a885b036.webp" data-preview="data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACwAwCdASoUAAsAPyV6tFGuJ6UisAgBwCSJYgDE2GlfJGKCIjf2CAD++3FyCe3vfLnzmf0wgTOb+KiT2kJlBaXNLb+a6eKcD6aHNjSOo+xZMXh9EBj2aKJWcpkxt7wgAAA=">
         <figcaption>2 / 16</figcaption>
       </figure>
       <figure><img data-asset="31"
           src="assets/cb677a2b831e710e.webp"
-          alt="武士咖 · 东方精品咖啡 · 项目展示 3" loading="lazy">
+          alt="武士咖 · 东方精品咖啡 · 项目展示 3" loading="lazy" width="1600" height="900" data-mobile="assets/17c5de46776a23d8.webp" data-preview="data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAwCdASoUAAsAPyV6tFGuJ6UisAgBwCSJZACxC8I/+AsZ9QVp19kAAP7p+RmsSAB+VNWO0MVXm7VUlaQp5EvYkFnS9usvkXwfpy+N7Uacn+wk17iQ+nL+IglWm62B8E6Fl8+AAAA=">
         <figcaption>3 / 16</figcaption>
       </figure>
       <figure><img data-asset="32"
           src="assets/644a4accb739b2a4.webp"
-          alt="武士咖 · 东方精品咖啡 · 项目展示 4" loading="lazy">
+          alt="武士咖 · 东方精品咖啡 · 项目展示 4" loading="lazy" width="1600" height="900" data-mobile="assets/97fccd9ea624af6c.webp" data-preview="data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAAAwAwCdASoUAAsAPyV+tVIuKCUisAgBwCSJagAAW+nlan6AAP7udm0ek8UL6FPJ84P/qo5v//BBfiBFfxm8KN3erL/TorPPetDPa4AA">
         <figcaption>4 / 16</figcaption>
       </figure>
       <figure><img data-asset="33"
           src="assets/12585d1b198b27ee.webp"
-          alt="武士咖 · 东方精品咖啡 · 项目展示 5" loading="lazy">
+          alt="武士咖 · 东方精品咖啡 · 项目展示 5" loading="lazy" width="1600" height="900" data-mobile="assets/adfa464108ee8e87.webp" data-preview="data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADQAwCdASoUAAsAPyV6tFGuJ6UisAgBwCSJbACdAA0Ng9ZsOeTxloAAyrgrwthnfWRhpEBMbxzYPsYARv6o3GtsbBYYSBKCoc5ZSRCM+7wNitft6qLPHh+1r7e1XcKXxbNSRsH+2Z4FRpLfEKqny8hxkWqBfVFZSgA4+b93ijgAAA==">
         <figcaption>5 / 16</figcaption>
       </figure>
       <figure><img data-asset="34"
           src="assets/210aee102b97cab2.webp"
-          alt="武士咖 · 东方精品咖啡 · 项目展示 6" loading="lazy">
+          alt="武士咖 · 东方精品咖啡 · 项目展示 6" loading="lazy" width="1600" height="900" data-mobile="assets/0e078507cf425c82.webp" data-preview="data:image/webp;base64,UklGRlIAAABXRUJQVlA4IEYAAAAwAwCdASoUAAsAPyV6tFGuJ6UisAgBwCSJQAAJUGD93MAAAP7n1tzBT5gadNy84JxATmMCUhUnQTjf+ICweXwu6KBKAAAA">
         <figcaption>6 / 16</figcaption>
       </figure>
       <figure><img data-asset="35"
           src="assets/c8f92f8aeab2258a.webp"
-          alt="武士咖 · 东方精品咖啡 · 项目展示 7" loading="lazy">
+          alt="武士咖 · 东方精品咖啡 · 项目展示 7" loading="lazy" width="1600" height="900" data-mobile="assets/3d18eb2a55aa7c5e.webp" data-preview="data:image/webp;base64,UklGRpAAAABXRUJQVlA4WAoAAAAQAAAAEwAACgAAQUxQSBsAAAABF9D/iAgoaNuG6f74U/4QIvofQAIPrSytfAAAVlA4IE4AAABwAwCdASoUAAsAPyV8tVIuJ6UisAgBwCSJZAAASoRvZCFJwAAA/u6htUSLSMmRI4q5NI0/k5oh5Cf/u6Lvbfx6LPhPTPAa87OT2/9AAAA=">
         <figcaption>7 / 16</figcaption>
       </figure>
       <figure><img data-asset="36"
           src="assets/99e213b8216e0c19.webp"
-          alt="武士咖 · 东方精品咖啡 · 项目展示 8" loading="lazy">
+          alt="武士咖 · 东方精品咖啡 · 项目展示 8" loading="lazy" width="1600" height="900" data-mobile="assets/94a723a09eb9e281.webp" data-preview="data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAACwAwCdASoUAAsAPyV8t1KuJ6WisAgBwCSJaAC7ABmBKRWcIcr4AADJNXhPR8irXbb73VOJfIGW8UPzPNH+f8ccKE0bockD3vS1w1/6vAHf+xX2xjkffCPVQFXBZ5h8dVfDMEGBYm9iB0MwOKmoymXo3+nTAAAA">
         <figcaption>8 / 16</figcaption>
       </figure>
       <figure><img data-asset="37"
           src="assets/ac363f1968eb9fc3.webp"
-          alt="武士咖 · 东方精品咖啡 · 项目展示 9" loading="lazy">
+          alt="武士咖 · 东方精品咖啡 · 项目展示 9" loading="lazy" width="1600" height="900" data-mobile="assets/68782e799e4bff53.webp" data-preview="data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADQAwCdASoUAAsAPyV6tFGuJ6UisAgBwCSJbACsAB0mFpBHPd9x8GwA/tHd6l85JWBA76bwN877ElyJKfnXdQAunPw1LghLtwXr7deSH3BJgejaPdOrjGgawattz6rHqfm3yZzRTMVev35SPnoPB47qkkkUyKJounlAX+4+/Me44TZ0mMf///NPAAA=">
         <figcaption>9 / 16</figcaption>
       </figure>
       <figure><img data-asset="38"
           src="assets/f40755551d9c9131.webp"
-          alt="武士咖 · 东方精品咖啡 · 项目展示 10" loading="lazy">
+          alt="武士咖 · 东方精品咖啡 · 项目展示 10" loading="lazy" width="1600" height="900" data-mobile="assets/5fb6b8afcd40d3c0.webp" data-preview="data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAABwAwCdASoUAAsAPyV8tFIuJ6UisAgBwCSJbACw7BCdEDb48UAA+5UEZl+CaaUe9Tvy6TjaExoE3O+mH76zJ0E4t7c19VS8C4KYdgtng1oClHPoEKvck6D+MflDV2kFtavcObLFY4SufwW+AdQ0f0M6IAAAAA==">
         <figcaption>10 / 16</figcaption>
       </figure>
       <figure><img data-asset="39"
           src="assets/df908ae829b89fb6.webp"
-          alt="武士咖 · 东方精品咖啡 · 项目展示 11" loading="lazy">
+          alt="武士咖 · 东方精品咖啡 · 项目展示 11" loading="lazy" width="1600" height="900" data-mobile="assets/8328b8c8e145e5a4.webp" data-preview="data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADwAwCdASoUAAsAPyV8tFIuJ6UisAgBwCSJbACw7CFsNzfv8xu3BheAAP7mkTCsucAsivqfBYeASNnGqpd44GVmVTED6EF8oNxIo3fmRoUsXRYRV4Kbko0CMc2Cq5BHXoZ07KYAAAA=">
         <figcaption>11 / 16</figcaption>
       </figure>
       <figure><img data-asset="40"
           src="assets/48bbd97b8938b8d8.webp"
-          alt="武士咖 · 东方精品咖啡 · 项目展示 12" loading="lazy">
+          alt="武士咖 · 东方精品咖啡 · 项目展示 12" loading="lazy" width="1600" height="900" data-mobile="assets/403d0a24cc37d76f.webp" data-preview="data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAADwAwCdASoUAAsAPyV6tFGuJ6UisAgBwCSJbACdMoABmJWyDFKdchqgAMl3wKQHdh8+zQDrhwS7EP/nOpMSXmMW1dTlaP7cM0qH4ICHbtl+X5C0sCcOWNcK+Ev7qS5n5CXqxoA7jH/2PcTAAAA=">
         <figcaption>12 / 16</figcaption>
       </figure>
       <figure><img data-asset="41"
           src="assets/8ea8dc8367fef86a.webp"
-          alt="武士咖 · 东方精品咖啡 · 项目展示 13" loading="lazy">
+          alt="武士咖 · 东方精品咖啡 · 项目展示 13" loading="lazy" width="1600" height="900" data-mobile="assets/290bb151871d75dc.webp" data-preview="data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADQAwCdASoUAAsAPyV6tFGuJ6UisAgBwCSJbACdACFU7ft+x3cDJIAA/uV9jba33kaCtWz6e7ZHyR9WVHb/bc/vnxsRWqDtDSp8tVZC+AAAAA==">
         <figcaption>13 / 16</figcaption>
       </figure>
       <figure><img data-asset="42"
           src="assets/5567f831c98e45f2.webp"
-          alt="武士咖 · 东方精品咖啡 · 项目展示 14" loading="lazy">
+          alt="武士咖 · 东方精品咖啡 · 项目展示 14" loading="lazy" width="1600" height="900" data-mobile="assets/513ae28c0b2da2f7.webp" data-preview="data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAADwAwCdASoUAAsAPyV8tFGuJ6UisAgBwCSJQBadA3GUKeOAyMITZvSAAP5nzX6VwnLmizlqnG9inAvUizEYLSpTNxmTEoSohVbzRInvXbYyZoAwAJDsu9+rxv/COkGCDUAAAA==">
         <figcaption>14 / 16</figcaption>
       </figure>
       <figure><img data-asset="43"
           src="assets/2e0126525c8dab7d.webp"
-          alt="武士咖 · 东方精品咖啡 · 项目展示 15" loading="lazy">
+          alt="武士咖 · 东方精品咖啡 · 项目展示 15" loading="lazy" width="1600" height="900" data-mobile="assets/ca873a8738d5ff28.webp" data-preview="data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAQBACdASoUAAsAPyV6tVIuJ6UisAgBwCSJbACdACL61hb7xUNJClpXKAD+yKSoUeGIlltzLlYZWoAvw7WwOQmRM7FLa/QQHPdzmIM6doH9pcfhpaxWdtpbXno6bzLlfmcuj8EIKc6kZuw68Ffq/mg09PWlM4r61Vwo4zfnvxPAQbEw3UE4AAAA">
         <figcaption>15 / 16</figcaption>
       </figure>
       <figure><img data-asset="44"
           src="assets/02085bd9b5e4d37d.webp"
-          alt="武士咖 · 东方精品咖啡 · 项目展示 16" loading="lazy">
+          alt="武士咖 · 东方精品咖啡 · 项目展示 16" loading="lazy" width="1600" height="900" data-mobile="assets/2f008b39499fb03e.webp" data-preview="data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAQBACdASoUAAsAPyV8tFGuJ6UisAgBwCSJbACdACHuxk4frHu6Wf9BEAD+y0h4t53nMWy0fTs0qJLaHw+8Nodt8eFHvEGNtcYpmQTmNRQAut8OzLbXwC+JhFx0sFMAdwAAAA==">
         <figcaption>16 / 16</figcaption>
       </figure>
     </div>
@@ -1583,32 +1589,32 @@
     <div class="gallery">
       <figure><img data-asset="45"
           src="assets/3c45893f112f611e.webp"
-          alt="GUTA · 角色的诞生 · 项目展示 1" loading="lazy">
+          alt="GUTA · 角色的诞生 · 项目展示 1" loading="lazy" width="1600" height="901" data-mobile="assets/a96d56e5913a3a2a.webp" data-preview="data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAABQBACdASoUAAsAPyV6tFGuJ6UisAgBwCSJagCdMoADOiFyVT63weitZEwAAP65dRVt3f8FttPdApCp/FlZZo0lHhMCFmM7yk5z4kfNdMTY4K6Jf/Wrw8S19r77X8qlF7FcSAAs46uxLfeiRpEX7earv72yFwAA">
         <figcaption>1 / 6</figcaption>
       </figure>
       <figure><img data-asset="46"
           src="assets/4c036f9f19ffb5bd.webp"
-          alt="GUTA · 角色的诞生 · 项目展示 2" loading="lazy">
+          alt="GUTA · 角色的诞生 · 项目展示 2" loading="lazy" width="1600" height="901" data-mobile="assets/7b63fcc6a4a3df37.webp" data-preview="data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAADwAwCdASoUAAsAPyV8tlGuJ6UisAgBwCSJZQC06CHf4l7HATMEZaWgAP7S0cwiIqJ9Q0e1dsLeLBVk8ygNexAyGjTHRcnEjb9GbnsFf4AAAA==">
         <figcaption>2 / 6</figcaption>
       </figure>
       <figure><img data-asset="47"
           src="assets/0188a1881545248a.webp"
-          alt="GUTA · 角色的诞生 · 项目展示 3" loading="lazy">
+          alt="GUTA · 角色的诞生 · 项目展示 3" loading="lazy" width="1600" height="901" data-mobile="assets/9884df1dde4ef080.webp" data-preview="data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAADQAwCdASoUAAsAPyWCtlKuKKUisAgBwCSJYwB3AARBMOJLXzLPMAAA/u6IZ7kQafdWRW6MWYIxMgzMcJHLsrPpAqq/rMnUJra2R9Q5bGad+YL3Ajt01+BkCNVIGKIi2n9nnPwAAAA=">
         <figcaption>3 / 6</figcaption>
       </figure>
       <figure><img data-asset="48"
           src="assets/d51f31a2bf74d846.webp"
-          alt="GUTA · 角色的诞生 · 项目展示 4" loading="lazy">
+          alt="GUTA · 角色的诞生 · 项目展示 4" loading="lazy" width="1600" height="901" data-mobile="assets/1f5ffff740774937.webp" data-preview="data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAAAQBQCdASoUAAsAPyV6tFGuJ6UisAgBwCSJbACdMoMuun/sf8ithf2uS/vwYqB5ao+8AP7nNtYJ2Otwame+iDlvZvfrAcwdNsFB/00qmj+LiraQIar/KXMcCRGAj74ZuzogbRBV5E27dFBWZZa5WjLjV/JrAHWdae+4TRpM6Mp2ZOv3DYPSkTyHkP1FP1pOxoatSgP8AAA=">
         <figcaption>4 / 6</figcaption>
       </figure>
       <figure><img data-asset="49"
           src="assets/b0aacf2235a5f5fe.webp"
-          alt="GUTA · 角色的诞生 · 项目展示 5" loading="lazy">
+          alt="GUTA · 角色的诞生 · 项目展示 5" loading="lazy" width="1600" height="901" data-mobile="assets/8e049dc8b953b744.webp" data-preview="data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAACwAwCdASoUAAsAPyV8tVIuJ6UisAgBwCSJYwAAJDMpkEPsa0JFAAD+5m4f2IhT6fBJGRORvT2xoE7lAlD3lChxsX5f1Pq6+IR10s4X7LYy3cgdhQCsp4JtiJdQ3o+U9xg4eBTpp1bguMUWamDLvOox1jRHL7k/qKAAAA==">
         <figcaption>5 / 6</figcaption>
       </figure>
       <figure><img data-asset="50"
           src="assets/41ccbde0a74cb4fa.webp"
-          alt="GUTA · 角色的诞生 · 项目展示 6" loading="lazy">
+          alt="GUTA · 角色的诞生 · 项目展示 6" loading="lazy" width="1600" height="901" data-mobile="assets/47753feeac4e61b4.webp" data-preview="data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwAwCdASoUAAsAPyV6tFGuJ6UisAgBwCSJQBdl4AApwgXZ3ggGsxYAAP7p91mv3FoW8N/12Emk9nLdhyYxXgaMeguGhN5vMVyCrOiek/JVJsFQKTB3gNG9WGbbNZcW3otJn/uFxMkdyDC/eAGpuwixB8aAAA==">
         <figcaption>6 / 6</figcaption>
       </figure>
     </div>
@@ -1625,22 +1631,22 @@
     <div class="gallery">
       <figure><img data-asset="23"
           src="assets/b0080a34dd6b12b3.webp"
-          alt="汽车视觉 · 驶向旷野 · 项目展示 1" loading="lazy">
+          alt="汽车视觉 · 驶向旷野 · 项目展示 1" loading="lazy" width="1600" height="900" data-mobile="assets/8c4876acdc86871f.webp" data-preview="data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABwAwCdASoUAAsAPyV6tFGuJ6UisAgBwCSJZgCdAAVBuiBsAgwA/ZtfbqsTklT63ms9VhxmLinO7I2evrS9h9hDbgrH6xTXUtVqcOIa2nIxj6BPee1NB5VLdK1QLF9dfpqCJZF2nUHB/zQzUoPIGN95ZPUb62sLYYAAAA==">
         <figcaption>1 / 4</figcaption>
       </figure>
       <figure><img data-asset="24"
           src="assets/0f75530e7fded0f2.webp"
-          alt="汽车视觉 · 驶向旷野 · 项目展示 2" loading="lazy">
+          alt="汽车视觉 · 驶向旷野 · 项目展示 2" loading="lazy" width="1600" height="900" data-mobile="assets/80bdf0914a45b87d.webp" data-preview="data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAACwAwCdASoUAAsAPyV8tVIuJ6UisAgBwCSJZgCdACPgL+ylROxCAAD4WE7yaIB21Bg/iOBeW+GqJfSw62/UvrXVHMBMBEWwNzT+Kvp1PreiKwI+0oMhcPYlqzOTu5beOSax/3fjsezzCYcSHyAAAA==">
         <figcaption>2 / 4</figcaption>
       </figure>
       <figure><img data-asset="25"
           src="assets/eee40af948057ec3.webp"
-          alt="汽车视觉 · 驶向旷野 · 项目展示 3" loading="lazy">
+          alt="汽车视觉 · 驶向旷野 · 项目展示 3" loading="lazy" width="1600" height="900" data-mobile="assets/ea6165b3027323c2.webp" data-preview="data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADQAwCdASoUAAsAPyV6tVIuJ6UisAgBwCSJbADCgBnYd5puu0EnHAAA/umnHdVMPmmWs1R+buFrYXKKXPprYM8wlRoWDouOSzqtU0E7Y3SW+vSvCuKjOfjJ2qDiW22++SmkQ9EKqG25/qqZUsdKYYAA">
         <figcaption>3 / 4</figcaption>
       </figure>
       <figure><img data-asset="26"
           src="assets/a824dd4dc0629df8.webp"
-          alt="汽车视觉 · 驶向旷野 · 项目展示 4" loading="lazy">
+          alt="汽车视觉 · 驶向旷野 · 项目展示 4" loading="lazy" width="1600" height="900" data-mobile="assets/573cfb50bef46882.webp" data-preview="data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAwBACdASoUAAsAPyV6tFGuJ6UisAgBwCSJZQAAW+8DyUrTFx3lwjBlAAAA/cPUHtazv5yymyVpiPayYmtf5cOKzsT2lrBTKvyopmFtjDk7Ke8CLeCFRYVDP02+bJZKYEbgHE9jE1Y8KdzaPJTxt+BDe+OldQi73yKOAAAA">
         <figcaption>4 / 4</figcaption>
       </figure>
     </div>
@@ -1657,52 +1663,52 @@
     <div class="gallery">
       <figure><img data-asset="51"
           src="assets/8ba2cbf154579852.webp"
-          alt="GUTA · 开一罐夏天 · 项目展示 1" loading="lazy">
+          alt="GUTA · 开一罐夏天 · 项目展示 1" loading="lazy" width="1600" height="1318" data-mobile="assets/ab34366520f6a7a4.webp" data-preview="data:image/webp;base64,UklGRrQAAABXRUJQVlA4WAoAAAAQAAAAEwAADwAAQUxQSBYAAAABD9D/iAgQZNvUZP4W5ztBRP/TZQEAVlA4IHgAAACwBACdASoUABAAPyV6tFGuJ6UisAgBwCSJbACdMoRwIsBxf4Dmr18YOimJ10eAANeT7HiPQx3A73EqwQvLgWSUakt9fsdXXTS+V7/+OrSu1KLLUFitNB1dhh5JLDdHrRa0v0DqWmRh5jpZcaezK2dyCXEsfBy8+AA=">
         <figcaption>1 / 10</figcaption>
       </figure>
       <figure><img data-asset="52"
           src="assets/1e5d2f934cc94b9b.webp"
-          alt="GUTA · 开一罐夏天 · 项目展示 2" loading="lazy">
+          alt="GUTA · 开一罐夏天 · 项目展示 2" loading="lazy" width="1600" height="1727" data-mobile="assets/cffae5bc6d8e5e29.webp" data-preview="data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAADwBQCdASoUABYAPyWGtVYuKKSjqAqpwCSJbACdMuN1cK20A2wABb4nuG0R/o9gXuyYFrl8NvuowADUodQGBQDemKBzhgnocpfL/kLrF+Ye62QQTXz00RyKqLR9I/PiUAFV0NmBZz85G3o4+xTZa/LeygA8MF1ci5s6o5T8a1dA72qVu7doNMCmQSElSfPpfabaluDm8fglURylJrpkxYgHkHBShaFHV9VoV5rIIN3rYDpSiW4OGONOlqK8/8s/4SqgIbaefc5NYZeAAAA=">
         <figcaption>2 / 10</figcaption>
       </figure>
       <figure><img data-asset="53"
           src="assets/be7d131468586f96.webp"
-          alt="GUTA · 开一罐夏天 · 项目展示 3" loading="lazy">
+          alt="GUTA · 开一罐夏天 · 项目展示 3" loading="lazy" width="1600" height="901" data-mobile="assets/a41edd6da27653af.webp" data-preview="data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAADwAwCdASoUAAsAPyV6tFGuJ6UisAgBwCSJagCdMoADM+lYNKlB6fRAAP6p/ItN3USfl4m/yU1r+01F7q62evy2g0xqnwyWd1uFSkH3PLvbbxHr39GmRPpDCY2S9kkmpcIbxcKTk+MxAYgMqwPN05XA6KY7Zm1TuAA=">
         <figcaption>3 / 10</figcaption>
       </figure>
       <figure><img data-asset="54"
           src="assets/6a15e3f1a3bbe775.webp"
-          alt="GUTA · 开一罐夏天 · 项目展示 4" loading="lazy">
+          alt="GUTA · 开一罐夏天 · 项目展示 4" loading="lazy" width="1600" height="901" data-mobile="assets/a275452c3d6a7af1.webp" data-preview="data:image/webp;base64,UklGRnoAAABXRUJQVlA4IG4AAADQAwCdASoUAAsAPyV6tFGuJ6UisAgBwCSJbACdLwAA8lfijmj2QsAA/o4ZypN2+7qb/iaofAfHovkaLQ9sDCYBqIWCZQitGJ9yc8YsFFYKqtjkWJ4FHSRPfcPj5ZV2h4lsxzK3ujBr9rWzNAAAAA==">
         <figcaption>4 / 10</figcaption>
       </figure>
       <figure><img data-asset="55"
           src="assets/0bc9c3ff27db920e.webp"
-          alt="GUTA · 开一罐夏天 · 项目展示 5" loading="lazy">
+          alt="GUTA · 开一罐夏天 · 项目展示 5" loading="lazy" width="1600" height="901" data-mobile="assets/13319a5fdeca4db6.webp" data-preview="data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABQBACdASoUAAsAPyV6tFGuJ6UisAgBwCSJbACdMoKCaApdPEybzmqtqMwAAP38grLLE11MqeNHCae+uNFOFQi8pzz4IXq1qiurNRuzFmp2DZywNl5aL8Q9Aij/lpA6YYeTWIFlia2e3/INdE1n2+iY6HI9I8+Bw67TDeDfXAA=">
         <figcaption>5 / 10</figcaption>
       </figure>
       <figure><img data-asset="56"
           src="assets/0a10b4ea1e4484e8.webp"
-          alt="GUTA · 开一罐夏天 · 项目展示 6" loading="lazy">
+          alt="GUTA · 开一罐夏天 · 项目展示 6" loading="lazy" width="1600" height="901" data-mobile="assets/015f339a54ae6d06.webp" data-preview="data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABQBACdASoUAAsAPyV8tFIuJ6UisAgBwCSJbACdMoMkfEI+zZC7+Nxn0AvAAP6TV0vVFJpuVxVs8juraWjDBlq3SLDG7YswgxNP6uPbQaGFduA26FytbXmOf3LF1lOts0ZXg9tRHKzO4bsnCJjLm+3bP+bHUgwRBm+OxVe6yjHksAAA">
         <figcaption>6 / 10</figcaption>
       </figure>
       <figure><img data-asset="57"
           src="assets/7d2b82e610261a12.webp"
-          alt="GUTA · 开一罐夏天 · 项目展示 7" loading="lazy">
+          alt="GUTA · 开一罐夏天 · 项目展示 7" loading="lazy" width="1600" height="901" data-mobile="assets/1b888d682d7e20b7.webp" data-preview="data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAwBACdASoUAAsAPyV6tFGuJ6UisAgBwCSJbACdH8ACG1HJposGKmVt62gA/rGh8R0mITXPxVQlIzUYu0W6ybVVylD7M5u+DLmj7SVnKTjv9/wUZvoOfl916pn9LoM8f81huxtesM+dBbZahf7/oQciMx5V0RJC1utGaOtqihVQ7YYZTf3v74AA">
         <figcaption>7 / 10</figcaption>
       </figure>
       <figure><img data-asset="58"
           src="assets/df9c25366fb4974b.webp"
-          alt="GUTA · 开一罐夏天 · 项目展示 8" loading="lazy">
+          alt="GUTA · 开一罐夏天 · 项目展示 8" loading="lazy" width="1600" height="901" data-mobile="assets/b262a18e2fc01ad4.webp" data-preview="data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAABwBACdASoUAAsAPyV6tFGuJ6UisAgBwCSJbACdMoMljEOrENVt2xaz6STLAAD+jTDyqSGRPNMtSgYQHy54jjc/HuHzb9Y0qAoytF5z9U3RxxhIpdQJipENbDpRC25HA7QQNBDu7tHP3x8utY1AjhemIbiWxsZsmi1+HMba8AA=">
         <figcaption>8 / 10</figcaption>
       </figure>
       <figure><img data-asset="59"
           src="assets/6564789bffc86b76.webp"
-          alt="GUTA · 开一罐夏天 · 项目展示 9" loading="lazy">
+          alt="GUTA · 开一罐夏天 · 项目展示 9" loading="lazy" width="1600" height="901" data-mobile="assets/ad01008c9b9a1bcd.webp" data-preview="data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAAAwBACdASoUAAsAPyV6tFGuJ6UisAgBwCSJbACdMoRwABZp00WRIy44NYAA/FpemUe2cftSsCmMTE6EMUJFLm7/vdC90AZz4bTg94Q6r8xANXLz9SRJPQ02WH/VVV03kJuMdnDeiNK0oHgWAAA=">
         <figcaption>9 / 10</figcaption>
       </figure>
       <figure><img data-asset="60"
           src="assets/b4d8440c373cbb32.webp"
-          alt="GUTA · 开一罐夏天 · 项目展示 10" loading="lazy">
+          alt="GUTA · 开一罐夏天 · 项目展示 10" loading="lazy" width="1600" height="901" data-mobile="assets/7028b1f27f7a7c90.webp" data-preview="data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAACwAwCdASoUAAsAPyV6tFGuJ6UisAgBwCSJbACdMoR4GDeS6WSiAAD+3Zfih1BMLmgPjT86dNv9yvAcejetTQjsd1UWpXOiO4yP0PH3LqsxpTDEnBupULdm1qY0sgaswAAAAA==">
         <figcaption>10 / 10</figcaption>
       </figure>
     </div>
@@ -1719,27 +1725,27 @@
     <div class="gallery">
       <figure><img data-asset="17"
           src="assets/e274bc7ef720aa05.webp"
-          alt="荣耀广告 · 影像中的视觉 · 项目展示 1" loading="lazy">
+          alt="荣耀广告 · 影像中的视觉 · 项目展示 1" loading="lazy" width="1600" height="900" data-mobile="assets/fdd885d478edb7de.webp" data-preview="data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAAAwBACdASoUAAsAPyV6tFGuJ6UisAgBwCSJZQBTBA/4CuMnP1/l0GZWgwAA/uNNpQzAEUqZEsN6sI0l4BHZPhZhuWH70kAR1a2sA9XxU3nKEenNnAFHKkZGWlMjLRrn7oPBuIMAAAA=">
         <figcaption>1 / 5</figcaption>
       </figure>
       <figure><img data-asset="18"
           src="assets/1aa32477bb94ed74.webp"
-          alt="荣耀广告 · 影像中的视觉 · 项目展示 2" loading="lazy">
+          alt="荣耀广告 · 影像中的视觉 · 项目展示 2" loading="lazy" width="1600" height="900" data-mobile="assets/9d4967d4c465dec6.webp" data-preview="data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoUAAsAPyV6tFGuJ6UisAgBwCSJZwAAVEfpe/JO/S8dkUgQAP7jS2aKDqe0HYgDZb6j4qoK3TJ2Rw+/KAqWXsN3ZWrOkVurgmmofnmkeG07UW2PEolTm7wcAAA=">
         <figcaption>2 / 5</figcaption>
       </figure>
       <figure><img data-asset="19"
           src="assets/b7ed06be882fd95f.webp"
-          alt="荣耀广告 · 影像中的视觉 · 项目展示 3" loading="lazy">
+          alt="荣耀广告 · 影像中的视觉 · 项目展示 3" loading="lazy" width="1600" height="900" data-mobile="assets/d4e343ea66b248cb.webp" data-preview="data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAADwAwCdASoUAAsAPyV8tVIuJ6UisAgBwCSJZQDImB6P6Y/UO1dKfl4wAP7o35JqDF7asp0y+NWNDPUYfoqXj4R11nRelY6gDKalEEDINfZ8pXFrL42b0LzJ8HOvIVMVHT9O7eHFRYAAAA==">
         <figcaption>3 / 5</figcaption>
       </figure>
       <figure><img data-asset="21"
           src="assets/3fc6c3d82aea4c77.webp"
-          alt="荣耀广告 · 影像中的视觉 · 项目展示 4" loading="lazy">
+          alt="荣耀广告 · 影像中的视觉 · 项目展示 4" loading="lazy" width="1600" height="900" data-mobile="assets/d0cf2fcacb9870f7.webp" data-preview="data:image/webp;base64,UklGRmYAAABXRUJQVlA4IFoAAADQAwCdASoUAAsAPyV8tVIuJ6UisAgBwCSJaQAAWlb3NNR4NpVe/AAA/ujmBv7ds8M17OC19kkYRfMFs7tLUU3S04iVH3e1MG9fevD1pkOXqj3wjHYGeSGAAAA=">
         <figcaption>4 / 5</figcaption>
       </figure>
       <figure><img data-asset="22"
           src="assets/11d742e61405c841.webp"
-          alt="荣耀广告 · 影像中的视觉 · 项目展示 5" loading="lazy">
+          alt="荣耀广告 · 影像中的视觉 · 项目展示 5" loading="lazy" width="1600" height="900" data-mobile="assets/963b3efca6b14a6c.webp" data-preview="data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACwAwCdASoUAAsAPyV8tVIuJ6UisAgBwCSJaQAAXvcg1rrWKRmzAAD+4zlk1BwYotN9xlily/glvU3RoNc8Z92MmvqqP8O/t8Zj/WR3lQNdGUHu4bzqikaq1S1iEjvXR/bKHAAA">
         <figcaption>5 / 5</figcaption>
       </figure>
     </div>
@@ -1756,12 +1762,12 @@
     <div class="gallery">
       <figure><img data-asset="27"
           src="assets/3f65c345eaf4f035.webp"
-          alt="电商营销 · 丰富的日常 · 项目展示 1" loading="lazy">
+          alt="电商营销 · 丰富的日常 · 项目展示 1" loading="lazy" width="1800" height="2806" data-mobile="assets/3a5f98c055d641ef.webp" data-preview="data:image/webp;base64,UklGRtYAAABXRUJQVlA4IMoAAABQBQCdASoUAB8APyWAuFQuKCUjMBgIAcAkiWwAnTKDHUl/s/+BTlajz79og1bCK2pkAgAAyq0teQ7HqXlG4WOCJUdvtgcYMN+IzCQFLLYA5NOb0w5v2L3o1/ZI9zF+gvg1KhGYrw6n4xyrkvn+eM5Uu5FnuZWeXGamFrc6Fo/mKoeaEIaZ0Tnk/Si26afbct3wL/xwHUds7GL1Yu50x0bf75+/qVj7veUVvSonvE2mpvYBp935tPKyjrEUd4WnEd5cRIY8Fn1VQAAA">
         <figcaption>1 / 2</figcaption>
       </figure>
       <figure><img data-asset="28"
           src="assets/1041873627fe80b7.webp"
-          alt="电商营销 · 丰富的日常 · 项目展示 2" loading="lazy">
+          alt="电商营销 · 丰富的日常 · 项目展示 2" loading="lazy" width="1800" height="2318" data-mobile="assets/47cbbad67240cca6.webp" data-preview="data:image/webp;base64,UklGRugAAABXRUJQVlA4INwAAADQBQCdASoUABoAPyV+tlQuJ6SjMBgIAcAkiWwAnTKDJbJqgEChqDo9DUo8X8V9gkA+NurB7JgAAP6RlCsOKWBEM0CsiVwQB3M+Nv4T0BMDZA5t51G0o/5ulEVUUAyKWSy/nY9eOT8+vcVxg8XEzSmvODlDb0D2i2CCeSGd09wrAWinzbRtAOqxBqIjlB0lQyI1cPCDVtszhVFMPzLpvVG/W2JIOyaWBWzm4UHvpujPR0OnhpAtaNF6Bpm4+8OzZ/iJJZvBOB3Yod18Zlc0QAtREoqAL6curee4AAAA">
         <figcaption>2 / 2</figcaption>
       </figure>
     </div>
@@ -1778,7 +1784,7 @@
     <div class="gallery">
       <figure><img data-asset="61"
           src="assets/183952026daa9bfe.webp"
-          alt="字里行间 · 字体探索 · 项目展示 1" loading="lazy">
+          alt="字里行间 · 字体探索 · 项目展示 1" loading="lazy" width="1600" height="2170" data-mobile="assets/b92d1a3c5cc1f877.webp" data-preview="data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAAAwBACdASoUABsAPyV+uFKuKCWiqA1RwCSJaUwAABrduz7SKzGDUbYmoAAA/u1Uq0iLY3s/Fm0yrrfCGhmfb9gEB7CaXsUUsMFe7h1pT7bsoHU+Cat9nwuoqNDzwmLMmFSbx5LaIV0icL+HTh6JnxUXQeMSnNGaE2oFM4Bg8I6Opzt9dAA=">
         <figcaption>1 / 1</figcaption>
       </figure>
     </div>
@@ -1795,7 +1801,7 @@
     <div class="gallery">
       <figure><img data-asset="62"
           src="assets/172e1d437cd07c1a.webp"
-          alt="自由生长 · 海报实验 · 项目展示 1" loading="lazy">
+          alt="自由生长 · 海报实验 · 项目展示 1" loading="lazy" width="1600" height="2337" data-mobile="assets/428553943b0563eb.webp" data-preview="data:image/webp;base64,UklGRu4AAABXRUJQVlA4IOIAAABwBQCdASoUAB0APyWCtlOuKKSisBgIAcAkiWwAxNgQ2rlU39ep54vcMSxsCNTsAVBomHIAAP6jPPlRA8OOb7ILXEy+sgpAv9mfVMh4HOsax2USv1GenssbDs7/utet+ZjwW/abAM338Mx7pWL+4rzajUuenqehdNh4tnE6+0R2wQWNNtOP53HIj19VJEWtCS5O9prNhzj7fTxwpt8TlBUHO6BDU7Q7nQcE0ayymkhfgy5KxaYfVyhm5JtDGFKNjlKbZc/u7Hw39Eo2a8dpshWRCWPe7bXAthelyeIvL0ZTMoAA">
         <figcaption>1 / 1</figcaption>
       </figure>
     </div>
@@ -1873,13 +1879,128 @@
     document.documentElement.classList.add('enhanced');
     const grid = document.getElementById('project-grid');
     document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click', () => { document.querySelectorAll('[data-filter]').forEach(b => b.setAttribute('aria-pressed', String(b === button))); let count = 0; grid.querySelectorAll('.card').forEach(card => { card.hidden = button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter; if (!card.hidden) count++ }); document.getElementById('result-count').textContent = count + ' 个项目系列' }));
-    const modal = document.getElementById('project-dialog'), lightbox = document.getElementById('lightbox'), lightImage = document.getElementById('light-image'); let current = 0, returnFocus = null;
+    const IMAGE_META = Object.fromEntries(Array.from(document.querySelectorAll('[data-asset]'), image => [image.dataset.asset, {width:Number(image.getAttribute('width')),height:Number(image.getAttribute('height')),preview:image.dataset.preview,mobile:image.dataset.mobile}]));
+function projectImageUrl(id) {return matchMedia('(max-width:600px)').matches && IMAGE_META[id] && IMAGE_META[id].mobile ? IMAGE_META[id].mobile : IMAGES[id]}
+const warmedProjects = new Set(), warmQueue = [];
+let warmingImages = 0;
+function processWarmQueue() {
+  while (warmingImages < 2 && warmQueue.length) {
+    const url = warmQueue.shift(), image = new Image();
+    warmingImages++;
+    image.fetchPriority = 'low';
+    image.onload = image.onerror = () => {warmingImages--;processWarmQueue()};
+    image.src = url;
+  }
+}
+function warmProject(id) {
+  if (warmedProjects.has(id) || (navigator.connection && navigator.connection.saveData)) return;
+  const project = PROJECTS.find(item => item.id === id);
+  if (!project || !IMAGES[project.images[0]]) return;
+  warmedProjects.add(id);
+  warmQueue.push(projectImageUrl(project.images[0]));
+  processWarmQueue();
+}
+document.querySelectorAll('a[data-project]').forEach(link => {
+  link.addEventListener('touchstart', () => warmProject(link.dataset.project), {passive:true});
+  link.addEventListener('pointerenter', () => warmProject(link.dataset.project));
+});
+if ('IntersectionObserver' in window) {
+  const projectObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {warmProject(entry.target.dataset.project);projectObserver.unobserve(entry.target)}
+    });
+  }, {rootMargin:'160px 0px'});
+  document.querySelectorAll('a[data-project]').forEach(link => projectObserver.observe(link));
+}
+
+const modal= document.getElementById('project-dialog'), lightbox = document.getElementById('lightbox'), lightImage = document.getElementById('light-image'); let current = 0, returnFocus = null;
     function lockScroll() { document.body.style.overflow = modal.open || lightbox.open ? 'hidden' : '' }
     function openProject(id) {
   if (typeof modal.showModal !== 'function') return false;
- current = PROJECTS.findIndex(p => p.id === id); const p = PROJECTS[current]; if (!p) return; if (!modal.open) returnFocus = document.activeElement; document.getElementById('modal-title').textContent = p.title; document.getElementById('modal-meta').textContent = p.type + ' / ' + p.images.length + ' 页作品'; document.getElementById('modal-intro').textContent = p.desc; const gallery = document.getElementById('gallery'); gallery.replaceChildren(); p.images.forEach((id, i) => { const fig = document.createElement('figure'), img = document.createElement('img'); img.src = IMAGES[id]; img.alt = p.title + ' · 项目展示 ' + (i + 1); img.loading = i > 1 ? 'lazy' : 'eager'; img.decoding = 'async'; img.tabIndex = 0; img.setAttribute('role', 'button'); img.setAttribute('aria-label', img.alt + '，点击放大'); const enlarge = () => { lightImage.src = IMAGES[id]; lightImage.alt = img.alt; lightImage.classList.remove('zoomed'); document.getElementById('zoom-image').textContent = '放大细节'; lightbox.showModal(); lockScroll() }; img.onclick = enlarge; img.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); enlarge() } }; const cap = document.createElement('figcaption'); cap.textContent = String(i + 1).padStart(2, '0') + ' / ' + String(p.images.length).padStart(2, '0') + ' · 点击图片放大查看'; fig.append(img, cap); gallery.append(fig) }); if (!modal.open) modal.showModal(); modal.scrollTop = 0; lockScroll(); document.getElementById('close-project').focus({ preventScroll: true }) 
+  const next = PROJECTS.findIndex(project => project.id === id);
+  if (next < 0) return false;
+  current = next;
+  const project = PROJECTS[current];
+  if (!modal.open) returnFocus = document.activeElement;
+  document.getElementById('modal-title').textContent = project.title;
+  document.getElementById('modal-meta').textContent = project.type + ' / ' + project.images.length + ' 页作品';
+  document.getElementById('modal-intro').textContent = project.desc;
+  const gallery = document.getElementById('gallery');
+  gallery.replaceChildren();
+  project.images.forEach((imageId, index) => {
+    const meta = IMAGE_META[imageId] || {width:1600,height:900};
+    const figure = document.createElement('figure'), media = document.createElement('div'), image = document.createElement('img');
+    const status = document.createElement('span'), retry = document.createElement('button'), caption = document.createElement('figcaption');
+    figure.className = 'is-loading';
+    media.className = 'gallery-media';
+    media.setAttribute('aria-busy','true');
+    if (meta.preview) media.style.backgroundImage = 'url("' + meta.preview + '")';
+    image.width = meta.width;
+    image.height = meta.height;
+    image.alt = project.title + ' · 项目展示 ' + (index + 1);
+    image.loading = index === 0 ? 'eager' : 'lazy';
+    image.fetchPriority = index === 0 ? 'high' : 'auto';
+    image.decoding = 'async';
+    image.tabIndex = 0;
+    image.setAttribute('role','button');
+    image.setAttribute('aria-label',image.alt + '，点击放大');
+    status.className = 'image-load-status';
+    status.setAttribute('role','status');
+    status.textContent = '图片加载中…';
+    retry.className = 'image-retry';
+    retry.type = 'button';
+    retry.hidden = true;
+    retry.textContent = '加载失败，点击重试';
+    const reveal = () => {
+      if (!image.naturalWidth) return;
+      figure.classList.remove('is-loading','is-error');
+      media.setAttribute('aria-busy','false');
+      status.hidden = true;
+      retry.hidden = true;
+    };
+    image.onload = () => {
+      if (image.decode) image.decode().then(reveal,reveal);
+      else reveal();
+    };
+    image.onerror = () => {
+      figure.classList.add('is-error');
+      status.hidden = true;
+      retry.hidden = false;
+      media.setAttribute('aria-busy','false');
+    };
+    retry.onclick = () => {
+      figure.classList.remove('is-error');
+      status.hidden = false;
+      retry.hidden = true;
+      media.setAttribute('aria-busy','true');
+      image.loading = 'eager';
+      image.src = projectImageUrl(imageId) + '?retry=' + Date.now();
+    };
+    const enlarge = () => {
+      if (!image.complete || !image.naturalWidth) return;
+      lightImage.src = IMAGES[imageId];
+      lightImage.alt = image.alt;
+      lightImage.classList.remove('zoomed');
+      document.getElementById('zoom-image').textContent = '放大细节';
+      lightbox.showModal();
+      lockScroll();
+    };
+    image.onclick = enlarge;
+    image.onkeydown = event => {if(event.key === 'Enter' || event.key === ' ') {event.preventDefault();enlarge()}};
+    caption.textContent = String(index + 1).padStart(2,'0') + ' / ' + String(project.images.length).padStart(2,'0') + ' · 点击图片放大查看';
+    media.append(image,status,retry);
+    figure.append(media,caption);
+    gallery.append(figure);
+    image.src = projectImageUrl(imageId);
+    if (image.complete && image.naturalWidth) reveal();
+  });
+  if (!modal.open) modal.showModal();
+  modal.scrollTop = 0;
+  lockScroll();
+  document.getElementById('close-project').focus({preventScroll:true});
   return modal.open;
 }
+
 document.addEventListener('click', event => {
   if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button > 0) return;
   const target = event.target instanceof Element ? event.target : event.target.parentElement;

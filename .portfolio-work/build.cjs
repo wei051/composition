@@ -28,7 +28,8 @@ async function main() {
   const sources=projects.map(p=>`<section class="project-source" id="source-${p.id}" aria-label="${p.title}"><div class="modal-head"><div><h2>${p.title}</h2><p>${p.type} / ${p.images.length} 页作品</p></div><a class="close fallback-close" href="#works" aria-label="关闭项目详情">×</a></div><p class="modal-intro">${p.desc}</p><div class="gallery">${p.images.map((id,i)=>`<figure><img data-asset="${id}" src="${images[id]}" alt="${p.title} · 项目展示 ${i+1}" loading="lazy"><figcaption>${i+1} / ${p.images.length}</figcaption></figure>`).join('')}</div><div class="modal-footer"><a class="secondary" href="#works">返回作品列表</a></div></section>`).join('');
   html=html.replace('<dialog id="project-dialog"',sources+'<dialog id="project-dialog"');
   const hero=await sharp(path.join(root,'40.png')).resize({width:1200}).webp({quality:82}).toBuffer();
-  const staticImages={40:'data:image/webp;base64,'+hero.toString('base64'),portrait:images.portrait,qr:images.qr};
+  const portfolioCover=await sharp(path.join(root,'1.png')).resize({width:2000,withoutEnlargement:true}).flatten({background:'#000'}).jpeg({quality:90,mozjpeg:true}).toBuffer();
+  const staticImages={avatar:'data:image/png;base64,'+fs.readFileSync(path.join(root,'averate.png')).toString('base64'),cover:'data:image/jpeg;base64,'+portfolioCover.toString('base64'),40:'data:image/webp;base64,'+hero.toString('base64'),portrait:images.portrait,qr:images.qr};
   html=html.replace(/<img data-image="([^"]+)"/g,(_,id)=>`<img src="${staticImages[id]}" data-image="${id}"`);
   html=html.replace('/*__IMAGES__*/',`Object.fromEntries(Array.from(document.querySelectorAll('[data-asset]'),img=>[img.dataset.asset,img.getAttribute('src')]))`);
   const size=Buffer.byteLength(html);
